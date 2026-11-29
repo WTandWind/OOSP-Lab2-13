@@ -1,5 +1,5 @@
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import org.junit.Test;
+import static org.junit.Assert.assertArrayEquals;
 
 import java.util.Arrays;
 
@@ -26,12 +26,20 @@ public class L2024113258_13_Test {
      * 测试目的：验证方法对输入数组的原地修改行为，保证返回后原数组已被排序。
      * 测试用例：直接调用后比对原数组内容，而非返回值（方法返回 void）。
      */
-    private static void assertSorted(int[] input, int[] expected) {
-        Solution solution = new Solution();
-        solution.sortColors(input);
-        assertArrayEquals(expected, input,
-                "输入 " + Arrays.toString(input) + " 排序后应为 " + Arrays.toString(expected));
-    }
+   private static void assertSorted(int[] input, int[] expected) {
+    // 保存排序前的原始数组，用于错误提示
+    int[] original = Arrays.copyOf(input, input.length);
+
+    Solution solution = new Solution();
+    solution.sortColors(input);
+
+    assertArrayEquals(
+            "输入 " + Arrays.toString(original)
+                    + " 排序后应为 " + Arrays.toString(expected),
+            expected,
+            input
+    );
+}
 
     // ===== 等价类 E1：全部为同一颜色 =====
 
